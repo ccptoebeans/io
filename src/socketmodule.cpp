@@ -108,6 +108,7 @@ Local naming conventions:
 
 #define PY_SSIZE_T_CLEAN
 #include "Python.h"
+#include "carbon_io_version.h"
 #include "internal/pycore_fileutils.h"     // _Py_set_inheritable()
 #include "internal/pycore_moduleobject.h"  // _PyModule_GetState
 #include "structmember.h"         // PyMemberDef
@@ -10184,8 +10185,15 @@ error:
     return -1;
 }
 
+static int
+carbonio_exec_version(PyObject *m)
+{
+    return PyModule_AddStringConstant(m, "__version__", CARBON_IO_VERSION);
+}
+
 static struct PyModuleDef_Slot socket_slots[] = {
     {Py_mod_exec, (void*)socket_exec},
+    {Py_mod_exec, (void*)carbonio_exec_version},
     {Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED},
     {0, NULL},
 };

@@ -26,6 +26,7 @@
 #define PY_SSIZE_T_CLEAN
 
 #include "Python.h"
+#include "carbon_io_version.h"
 
 /* Include symbols from _socket module */
 #include "socketmodule.h"
@@ -6555,8 +6556,15 @@ sslmodule_init_lock(PyObject *module)
     return 0;
 }
 
+static int
+carbonio_exec_version(PyObject *m)
+{
+    return PyModule_AddStringConstant(m, "__version__", CARBON_IO_VERSION);
+}
+
 static PyModuleDef_Slot sslmodule_slots[] = {
     {Py_mod_exec, sslmodule_init_types},
+    {Py_mod_exec, carbonio_exec_version},
     {Py_mod_exec, sslmodule_init_exceptions},
     {Py_mod_exec, sslmodule_init_socketapi},
     {Py_mod_exec, sslmodule_init_errorcodes},

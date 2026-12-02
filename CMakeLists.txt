@@ -8,6 +8,7 @@ include(cmake/CcpTargetConfigurations.cmake)
 include(cmake/CcpDocsGenerator.cmake)
 include(cmake/CcpPackageConfigHelpers.cmake)
 include(cmake/CcpBuildConfigurations.cmake)
+include(cmake/CcpVersionInfo.cmake)
 
 find_package(libuv CONFIG REQUIRED)
 find_package(Python3 COMPONENTS Development Interpreter REQUIRED)
@@ -154,6 +155,9 @@ if(WIN32)
     target_link_libraries(_select PUBLIC ws2_32.lib)
 endif()
 
+# --- version header shared by all modules ---
+ccp_add_version_header(_socket _ssl _select NAME io)
+
 # Provide an install target if this is the top level project only
 if(CMAKE_PROJECT_NAME STREQUAL io)
     option(BUILD_TESTING "Build tests. Enabled by default." ON)
@@ -267,6 +271,7 @@ if(CMAKE_PROJECT_NAME STREQUAL io)
 
         # Install rule for available public headers
         install(DIRECTORY include DESTINATION . FILES_MATCHING PATTERN "*.h")
+        install(FILES ${CARBON_IO_VERSION_HEADER} DESTINATION include)
 
         configure_ccp_vendor_config_file(
                 TARGET carbonio
@@ -291,5 +296,6 @@ if(CMAKE_PROJECT_NAME STREQUAL io)
         )
 
         install(DIRECTORY include DESTINATION . FILES_MATCHING PATTERN "*.h")
+        install(FILES ${CARBON_IO_VERSION_HEADER} DESTINATION include)
     endif()
 endif()

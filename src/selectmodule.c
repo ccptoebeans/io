@@ -15,6 +15,7 @@
 #endif
 
 #include "Python.h"
+#include "carbon_io_version.h"
 #include "internal/pycore_fileutils.h"     // _Py_set_inheritable()
 #include "internal/pycore_import.h"        // _PyImport_GetModuleAttrString()
 #include "internal/pycore_time.h"          // _PyTime_t
@@ -2784,8 +2785,15 @@ _select_exec(PyObject *m)
     return 0;
 }
 
+static int
+carbonio_exec_version(PyObject *m)
+{
+    return PyModule_AddStringConstant(m, "__version__", CARBON_IO_VERSION);
+}
+
 static PyModuleDef_Slot _select_slots[] = {
     {Py_mod_exec, _select_exec},
+    {Py_mod_exec, carbonio_exec_version},
     {Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED},
     {0, NULL}
 };
